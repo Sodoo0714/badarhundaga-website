@@ -10,11 +10,16 @@
 <meta property="og:title" content="Бадархундага Рашаан эмнэлэг">
 <meta property="og:description" content="Уламжлалт анагаах ухаан, орчин үеийн дотрын эмчилгээг нэг дор. Эрдэнэт хот.">
 <meta property="og:image" content="https://badarhundaga.mn/img/nuur.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1101">
+<meta property="og:image:alt" content="Бадархундага рашаан нуур">
+<meta property="og:site_name" content="Бадархундага Рашаан эмнэлэг">
 <meta property="og:url" content="https://badarhundaga.mn/">
 <meta property="og:locale" content="mn_MN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://badarhundaga.mn/">
-<link rel="icon" href="img/logo.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -30,12 +35,12 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:var(--display);margin:0;line-height:1.06;text-wrap:balance;letter-spacing:.2px}
 p{margin:0}
 .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
-.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--green);background:var(--tint);padding:8px 16px;border-radius:99px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#14664A;background:var(--tint);padding:8px 16px;border-radius:99px}
 .dark .eyebrow{color:var(--on-dark);background:rgba(255,255,255,.12)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid transparent;transition:transform .2s,background .2s,color .2s}
 .btn:hover{transform:translateY(-2px)}
@@ -57,7 +62,7 @@ p{margin:0}
 .nav-links a{color:#fff;text-decoration:none;opacity:.85}
 .nav-links a:hover{opacity:1}
 .nav .btn{min-height:44px;padding:0 18px;font-size:15px;white-space:nowrap;flex:0 0 auto}
-@media(max-width:480px){.brand{font-size:17px}}
+@media(max-width:480px){.nav-in{gap:10px}.brand{font-size:16px;line-height:1.15;white-space:normal;gap:9px}.nav .btn{padding:0 14px}}
 @media(min-width:1241px){.brand{flex:0 0 auto}}
 @media(max-width:1240px){.nav-links{display:none}.nav .btn{margin-left:auto}}
 .brand span{overflow:hidden;text-overflow:ellipsis}
@@ -71,10 +76,10 @@ p{margin:0}
 .menu-btn[aria-expanded=true] i:nth-child(2){opacity:0}
 .menu-btn[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .menu-btn:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
-.menu{display:none;flex-direction:column;background:rgba(11,42,30,.97);padding:8px var(--gutter) 20px;border-top:1px solid rgba(255,255,255,.12)}
+.menu{display:none;flex-direction:column;background:rgba(11,42,30,.97);padding:8px var(--gutter) 20px;border-top:1px solid rgba(255,255,255,.12);max-height:calc(100vh - 72px);max-height:calc(100svh - 72px);overflow-y:auto}
 .menu a{color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}
 @media(max-width:1240px){.menu-btn{display:flex}.nav .btn{margin-left:auto}.menu:not([hidden]){display:flex}}
-@media(max-width:360px){.nav .btn{padding:0 12px;font-size:14px}}
+@media(max-width:360px){.nav .btn{padding:0 10px;font-size:13px}.nav-in{gap:8px}.brand{font-size:14px;gap:7px}.brand img{width:36px;height:36px}}
 
 /* panels: pin, then get covered */
 .panel{position:sticky;top:var(--top,0px);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(96px,12vh,140px) clamp(64px,10vh,110px);background:var(--ground)}
@@ -93,6 +98,9 @@ p{margin:0}
 .line>span{display:block}
 .js .line>span{transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .js .in .line>span,.js .line.in>span{transform:none}
+
+/* menu targets sit outside the sticky panels: a pinned panel reports a wrong scroll position */
+.anchor{height:0}
 
 /* hero */
 .hero{color:#fff;overflow:hidden;background:var(--ink)}
@@ -129,6 +137,7 @@ p{margin:0}
 .s1{background:var(--ink);color:var(--on-dark)}
 .s2{background:var(--paper);color:var(--ink)}
 .s3{background:var(--green);color:#fff}
+.s3 .tag,.s3 .note{opacity:1}
 .s4{background:var(--tint);color:var(--ink)}
 .hbar{margin:26px var(--gutter) 0;height:4px;border-radius:4px;background:var(--line);overflow:hidden;max-width:320px}
 .hbar i{display:block;height:100%;width:100%;background:var(--green);transform-origin:left;transform:scaleX(0)}
@@ -213,6 +222,8 @@ p{margin:0}
 .fb-form textarea{min-height:130px;resize:vertical}
 .fb-form button{justify-self:start;cursor:pointer;font-family:inherit}
 .fb-thanks{grid-column:1/-1;background:var(--tint);color:var(--ink);font-weight:700;padding:14px 16px;border-radius:14px}
+.fb-thanks.err{background:#FBE9E5;color:#8A2F1D}
+.fb-form button:disabled{opacity:.6;cursor:default;transform:none}
 @media(max-width:860px){.fb{grid-template-columns:1fr}}
 @media(max-width:520px){.fb-form{grid-template-columns:1fr}}
 .dirs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:clamp(20px,3vh,32px)}
@@ -249,27 +260,27 @@ footer{margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid rgb
   .track{flex-wrap:wrap;width:auto;gap:16px;transform:none!important}.svc+.svc{margin-left:0}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalOrganization","name":"Бадархундага Рашаан эмнэлэг","alternateName":"Badarkhundaga Rashaan Hospital","legalName":"Badarkhundaga Rashaan Limited Liability Company","url":"https://badarhundaga.mn/","telephone":"+976-7035-0888","address":{"@type":"PostalAddress","addressLocality":"Erdenet","addressRegion":"Orkhon","addressCountry":"MN"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["MedicalOrganization","Hospital"],"name":"Бадархундага Рашаан эмнэлэг","alternateName":"Badarkhundaga Rashaan Hospital","legalName":"Badarkhundaga Rashaan Limited Liability Company","url":"https://badarhundaga.mn/","telephone":"+976-7035-0888","address":{"@type":"PostalAddress","addressLocality":"Erdenet","addressRegion":"Orkhon","addressCountry":"MN","streetAddress":"Баян-Өндөр сум, Хүрэнбулаг баг, 11-р хороолол, Г-83 тоот"},"logo":"https://badarhundaga.mn/img/logo.jpg","image":"https://badarhundaga.mn/assets/photo09.jpg","geo":{"@type":"GeoCoordinates","latitude":49.0368349,"longitude":104.0498477},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"},"sameAs":["https://www.facebook.com/profile.php?id=221185958767806"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Үндсэн агуулга руу очих</a>
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#main"><img src="assets/photo01.jpg" alt=""><span>Бадархундага Рашаан</span></a>
+    <a class="brand" href="#main"><img src="assets/photo01.jpg" width="240" height="236" alt=""><span>Бадархундага Рашаан</span></a>
     <nav class="nav-links" aria-label="Үндсэн цэс">
-      <a href="#uilchilgee">Үйлчилгээ</a><a href="#une">Үнэ</a><a href="#ardpay">ArdPay</a><a href="#tuuh">Бидний түүх</a><a href="#emch">Эмч нар</a><a href="#asuult">Асуулт</a><a href="#setgegdel">Сэтгэгдэл</a><a href="#holboo">Холбоо барих</a>
+      <a href="#uilchilgee">Үйлчилгээ</a><a href="#une">Үнэ</a><a href="#ardpay">ArdPay</a><a href="#tuuh">Бидний түүх</a><a href="#emch">Эмч нар</a><a href="#zurag">Зураг</a><a href="#asuult">Асуулт</a><a href="#setgegdel">Сэтгэгдэл</a><a href="#holboo">Холбоо барих</a>
     </nav>
-    <a class="btn btn-solid" href="tel:70350888">7035-0888</a>
+    <a class="btn btn-solid" href="tel:+97670350888">7035-0888</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Цэс нээх" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
   <nav class="menu" id="menu" aria-label="Гар утасны цэс" hidden>
-    <a href="#uilchilgee">Үйлчилгээ</a><a href="#une">Үнэ</a><a href="#ardpay">ArdPay</a><a href="#tuuh">Бидний түүх</a><a href="#emch">Эмч нар</a><a href="#asuult">Асуулт</a><a href="#setgegdel">Сэтгэгдэл</a><a href="#holboo">Холбоо барих</a>
+    <a href="#uilchilgee">Үйлчилгээ</a><a href="#une">Үнэ</a><a href="#ardpay">ArdPay</a><a href="#tuuh">Бидний түүх</a><a href="#emch">Эмч нар</a><a href="#zurag">Зураг</a><a href="#asuult">Асуулт</a><a href="#setgegdel">Сэтгэгдэл</a><a href="#holboo">Холбоо барих</a>
   </nav>
 </header>
 
 <main id="main">
 <section class="panel hero dark">
-  <div class="hero-bg" data-parallax="0.18"><img src="assets/photo02.jpg" alt="Бадархундага Рашаан эмнэлгийн барилга" fetchpriority="high" style="object-position:center 30%"></div>
+  <div class="hero-bg" data-parallax="0.18"><img src="assets/photo02.jpg" width="1400" height="788" alt="Бадархундага Рашаан эмнэлгийн барилга" fetchpriority="high" style="object-position:center 30%"></div>
   <div class="wrap">
     <span class="eyebrow rv">2000 оноос эрүүл мэндийн төлөө</span>
     <h1 class="rv" aria-label="Уламжлалт анагаах ухаан, орчин үеийн дотрын эмчилгээг нэг дор">
@@ -306,7 +317,8 @@ footer{margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid rgb
   </div>
 </div>
 
-<section class="panel dark cover" id="une">
+<div class="anchor" id="une"></div>
+<section class="panel dark cover">
   <div class="wrap">
     <div class="head"><span class="eyebrow rv">Хэвтэн эмчилгээний үнэ</span><h2 class="rv"><span class="line"><span>Нэг төлбөрт бүгд багтсан</span></span></h2></div>
     <div class="price-card" id="pcard">
@@ -326,7 +338,8 @@ footer{margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid rgb
   </div>
 </section>
 
-<section class="panel paper cover" id="ardpay">
+<div class="anchor" id="ardpay"></div>
+<section class="panel paper cover">
   <div class="wrap ard">
     <div>
       <span class="eyebrow rv">Төлбөрийн боломж</span>
@@ -338,14 +351,15 @@ footer{margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid rgb
       <div class="rv"><b>0%</b><span>Хүү, шимтгэл байхгүй</span></div>
       <div class="rv" style="--d:.08s"><b>1%</b><span>ardcoin урамшуулал</span></div>
       <div class="rv" style="--d:.16s"><b>Ard</b><span>App-аар шуурхай төлөлт</span></div>
-      <div class="ard-note rv" style="--d:.24s">Дэлгэрэнгүйг лавлах утаснаас асуугаарай: <a href="tel:70350888" style="white-space:nowrap">7035-0888</a> · <a href="tel:99352335" style="white-space:nowrap">9935-2335</a></div>
+      <div class="ard-note rv" style="--d:.24s">Дэлгэрэнгүйг лавлах утаснаас асуугаарай: <a href="tel:+97670350888" style="white-space:nowrap">7035-0888</a> · <a href="tel:+97699352335" style="white-space:nowrap">9935-2335</a></div>
     </div>
   </div>
 </section>
 
-<section class="panel cover" id="tuuh">
+<div class="anchor" id="tuuh"></div>
+<section class="panel cover">
   <div class="wrap story">
-    <div class="pic rv"><img src="assets/photo03.jpg" loading="lazy" decoding="async" alt="Бадархундага рашаан нуур" data-parallax="0.12" onerror="this.remove()"></div>
+    <div class="pic rv"><img src="assets/photo03.jpg" width="800" height="551" loading="lazy" decoding="async" alt="Бадархундага рашаан нуур" data-parallax="0.12" onerror="this.remove()"></div>
     <div>
       <span class="eyebrow rv">Бидний түүх</span>
       <h2 class="rv"><span class="line"><span>Рашаан нуурын нэрээр</span></span></h2>
@@ -355,33 +369,36 @@ footer{margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid rgb
   </div>
 </section>
 
-<section class="panel cover" id="emch" style="background:var(--tint)">
+<div class="anchor" id="emch"></div>
+<section class="panel cover" style="background:var(--tint)">
   <div class="wrap">
     <div class="head"><span class="eyebrow rv" style="background:var(--paper)">Эмч, мэргэжилтнүүд</span><h2 class="rv"><span class="line"><span>Таныг үзэх эмч нар</span></span></h2></div>
     <div class="docs">
-      <article class="doc rv"><div class="ph"><img src="assets/photo04.jpg" loading="lazy" decoding="async" alt="С.Гүнчинсүрэн" onerror="this.replaceWith('СГ')"></div><div class="t"><b>С.Гүнчинсүрэн</b><span>Ахлах зэргийн эмч, клиникийн профессор, АУ-ны магистр</span></div></article>
-      <article class="doc rv" style="--d:.08s"><div class="ph"><img src="assets/photo05.jpg" loading="lazy" decoding="async" alt="Д.Мягмарсүрэн" onerror="this.replaceWith('ДМ')"></div><div class="t"><b>Д.Мягмарсүрэн</b><span>Клиникийн профессор</span></div></article>
-      <article class="doc rv" style="--d:.16s"><div class="ph"><img src="assets/photo06.jpg" loading="lazy" decoding="async" alt="Д.Рэнчинханд" onerror="this.replaceWith('ДР')"></div><div class="t"><b>Д.Рэнчинханд</b><span>АУ-ны магистр</span></div></article>
-      <article class="doc rv" style="--d:.24s"><div class="ph"><img src="assets/photo07.jpg" loading="lazy" decoding="async" alt="Э.Сүнжидмаа" onerror="this.replaceWith('ЭС')"></div><div class="t"><b>Э.Сүнжидмаа</b><span>Эмч</span></div></article>
-      <article class="doc rv" style="--d:.32s"><div class="ph"><img src="assets/photo08.jpg" loading="lazy" decoding="async" alt="А.Сувд-Эрдэнэ" onerror="this.replaceWith('АС')"></div><div class="t"><b>А.Сувд-Эрдэнэ</b><span>Эмч</span></div></article>
+      <article class="doc rv"><div class="ph"><img src="assets/photo04.jpg" width="534" height="800" loading="lazy" decoding="async" alt="С.Гүнчинсүрэн" onerror="this.replaceWith('СГ')"></div><div class="t"><b>С.Гүнчинсүрэн</b><span>Ахлах зэргийн эмч, клиникийн профессор, АУ-ны магистр</span></div></article>
+      <article class="doc rv" style="--d:.08s"><div class="ph"><img src="assets/photo05.jpg" width="533" height="800" loading="lazy" decoding="async" alt="Д.Мягмарсүрэн" onerror="this.replaceWith('ДМ')"></div><div class="t"><b>Д.Мягмарсүрэн</b><span>Клиникийн профессор</span></div></article>
+      <article class="doc rv" style="--d:.16s"><div class="ph"><img src="assets/photo06.jpg" width="636" height="800" loading="lazy" decoding="async" alt="Д.Рэнчинханд" onerror="this.replaceWith('ДР')"></div><div class="t"><b>Д.Рэнчинханд</b><span>АУ-ны магистр</span></div></article>
+      <article class="doc rv" style="--d:.24s"><div class="ph"><img src="assets/photo07.jpg" width="525" height="800" loading="lazy" decoding="async" alt="Э.Сүнжидмаа" onerror="this.replaceWith('ЭС')"></div><div class="t"><b>Э.Сүнжидмаа</b><span>Эмч</span></div></article>
+      <article class="doc rv" style="--d:.32s"><div class="ph"><img src="assets/photo08.jpg" width="533" height="800" loading="lazy" decoding="async" alt="А.Сувд-Эрдэнэ" onerror="this.replaceWith('АС')"></div><div class="t"><b>А.Сувд-Эрдэнэ</b><span>Эмч</span></div></article>
     </div>
   </div>
 </section>
 
-<section class="panel dark cover" id="zurag">
+<div class="anchor" id="zurag"></div>
+<section class="panel dark cover">
   <div class="wrap">
     <div class="head"><span class="eyebrow rv">Зургийн цомог</span><h2 class="rv"><span class="line"><span>Эмнэлгийн орчин</span></span></h2></div>
     <div class="gal">
-      <figure class="rv"><img src="assets/photo09.jpg" loading="lazy" decoding="async" alt="Эмнэлгийн барилга" onerror="this.parentNode.classList.add('noimg')"><figcaption>Эмнэлгийн барилга</figcaption></figure>
-      <figure class="rv" style="--d:.08s"><img src="assets/photo10.jpg" loading="lazy" decoding="async" alt="Өдрийн эмчилгээний хүлээлгийн хэсэг" onerror="this.parentNode.classList.add('noimg')"><figcaption>Өдрийн эмчилгээний хүлээлгийн хэсэг</figcaption></figure>
-      <figure class="rv" style="--d:.16s"><img src="assets/photo11.jpg" loading="lazy" decoding="async" alt="Дуслын эмчилгээний өрөө" onerror="this.parentNode.classList.add('noimg')"><figcaption>Дуслын эмчилгээний өрөө</figcaption></figure>
-      <figure class="rv" style="--d:.24s"><img src="assets/photo12.jpg" loading="lazy" decoding="async" alt="Хэвтүүлэн эмчлэх тасгийн өрөө" onerror="this.parentNode.classList.add('noimg')"><figcaption>Хэвтүүлэн эмчлэх тасгийн өрөө</figcaption></figure>
-      <figure class="rv" style="--d:.32s"><img src="assets/photo13.jpg" loading="lazy" decoding="async" alt="Хэт авиан оношилгооны кабинет" onerror="this.parentNode.classList.add('noimg')"><figcaption>Хэт авиан оношилгооны кабинет</figcaption></figure>
+      <figure class="rv"><img src="assets/photo09.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Эмнэлгийн барилга" onerror="this.parentNode.classList.add('noimg')"><figcaption>Эмнэлгийн барилга</figcaption></figure>
+      <figure class="rv" style="--d:.08s"><img src="assets/photo10.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Өдрийн эмчилгээний хүлээлгийн хэсэг" onerror="this.parentNode.classList.add('noimg')"><figcaption>Өдрийн эмчилгээний хүлээлгийн хэсэг</figcaption></figure>
+      <figure class="rv" style="--d:.16s"><img src="assets/photo11.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Дуслын эмчилгээний өрөө" onerror="this.parentNode.classList.add('noimg')"><figcaption>Дуслын эмчилгээний өрөө</figcaption></figure>
+      <figure class="rv" style="--d:.24s"><img src="assets/photo12.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Хэвтүүлэн эмчлэх тасгийн өрөө" onerror="this.parentNode.classList.add('noimg')"><figcaption>Хэвтүүлэн эмчлэх тасгийн өрөө</figcaption></figure>
+      <figure class="rv" style="--d:.32s"><img src="assets/photo13.jpg" width="600" height="800" loading="lazy" decoding="async" alt="Хэт авиан оношилгооны кабинет" onerror="this.parentNode.classList.add('noimg')"><figcaption>Хэт авиан оношилгооны кабинет</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="panel paper cover" id="asuult">
+<div class="anchor" id="asuult"></div>
+<section class="panel paper cover">
   <div class="wrap">
     <div class="head"><span class="eyebrow rv">Түгээмэл асуулт</span><h2 class="rv"><span class="line"><span>Хүмүүс юу асуудаг вэ</span></span></h2></div>
     <div class="faq">
@@ -394,7 +411,8 @@ footer{margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid rgb
   </div>
 </section>
 
-<section class="panel cover" id="setgegdel">
+<div class="anchor" id="setgegdel"></div>
+<section class="panel cover">
   <div class="wrap fb">
     <div>
       <span class="eyebrow rv">Үйлчлүүлэгчийн сэтгэгдэл</span>
@@ -409,9 +427,9 @@ footer{margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid rgb
       <input type="hidden" name="_next" value="https://badarhundaga.mn/?sent=1#setgegdel">
       
       <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
-      <div class="f"><label for="fb-name">Таны нэр <small>(заавал биш)</small></label><input type="text" id="fb-name" name="Нэр" placeholder="Жишээ: Болд"></div>
-      <div class="f"><label for="fb-phone">Утасны дугаар <small>(заавал биш)</small></label><input type="tel" id="fb-phone" name="Утас" placeholder="99XX-XXXX"></div>
-      <div class="f full"><label for="fb-email">Имэйл <small>(заавал биш)</small></label><input type="email" id="fb-email" name="Имэйл" placeholder="tanii@mail.com"></div>
+      <div class="f"><label for="fb-name">Таны нэр <small>(заавал биш)</small></label><input type="text" id="fb-name" name="Нэр" autocomplete="name" placeholder="Жишээ: Болд"></div>
+      <div class="f"><label for="fb-phone">Утасны дугаар <small>(заавал биш)</small></label><input type="tel" id="fb-phone" name="Утас" autocomplete="tel" placeholder="99XX-XXXX"></div>
+      <div class="f full"><label for="fb-email">Имэйл <small>(заавал биш)</small></label><input type="email" id="fb-email" name="Имэйл" autocomplete="email" placeholder="tanii@mail.com"></div>
       <div class="f full"><label for="fb-msg">Сэтгэгдэл, санал хүсэлт *</label><textarea id="fb-msg" name="Сэтгэгдэл" required placeholder="Сэтгэгдлээ энд бичнэ үү..."></textarea></div>
       <button type="submit" class="btn btn-green">Илгээх</button>
       <div class="fb-thanks" id="fbThanks" role="status" aria-live="polite" hidden>Сэтгэгдэл тань амжилттай илгээгдлээ. Танд баярлалаа!</div>
@@ -419,13 +437,14 @@ footer{margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid rgb
   </div>
 </section>
 
-<section class="panel dark cover" id="holboo">
+<div class="anchor" id="holboo"></div>
+<section class="panel dark cover">
   <div class="wrap">
     <div class="contact">
       <div class="info">
         <span class="eyebrow rv" style="align-self:flex-start">Холбоо барих</span>
         <h2 class="rv"><span class="line"><span>24 цагаар</span></span><span class="line" style="--d:.1s"><span>таныг хүлээнэ</span></span></h2>
-        <div class="phones rv"><a href="tel:70350888">7035-0888</a><a href="tel:99352335">9935-2335</a><a href="tel:99350105">9935-0105</a></div>
+        <div class="phones rv"><a href="tel:+97670350888">7035-0888</a><a href="tel:+97699352335">9935-2335</a><a href="tel:+97699350105">9935-0105</a></div>
         <p class="addr rv">Орхон аймаг, Баян-Өндөр сум, Хүрэнбулаг баг, 11-р хороолол, Г-83 тоот</p>
         <div class="cta rv">
           <a class="btn btn-green" href="https://m.me/221185958767806" target="_blank" rel="noopener">Messenger-ээр бичих</a>
@@ -438,7 +457,7 @@ footer{margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid rgb
       <div class="rv"><h3>Хаанаас таних вэ?</h3><p>4 давхар, цайвар өнгийн барилга. Дээвэр дээрээ «БАДАРХУНДАГА-РАШААН МЕД» гэсэн том ногоон хаягтай тул холоос амархан танигдана.</p></div>
       <div class="rv" style="--d:.08s"><h3>Орц, зогсоол</h3><p>Амбулаторийн орц барилгын урд талд байрлана. Үйлчлүүлэгчдэд зориулсан үнэгүй авто зогсоолтой.</p></div>
     </div>
-    <footer><span>© 2026 Бадархундага Рашаан эмнэлэг · Эрдэнэт хот<br>«Бадархундага рашаан» ХХК · Badarkhundaga Rashaan Limited Liability Company · Улсын бүртгэлийн дугаар 2011018015 · РД 2307995</span><a href="https://www.facebook.com/profile.php?id=221185958767806" target="_blank" rel="noopener">Facebook хуудас</a></footer>
+    <footer><span>© <span id="year">2026</span> Бадархундага Рашаан эмнэлэг · Эрдэнэт хот<br>«Бадархундага рашаан» ХХК · Badarkhundaga Rashaan Limited Liability Company · Улсын бүртгэлийн дугаар 2011018015 · РД 2307995</span><a href="https://www.facebook.com/profile.php?id=221185958767806" target="_blank" rel="noopener">Facebook хуудас</a></footer>
   </div>
 </section>
 </main>
@@ -470,16 +489,27 @@ footer{margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid rgb
   var fbForm=document.getElementById('fbForm');
   if(fbForm&&window.fetch){ fbForm.addEventListener('submit',function(e){
     e.preventDefault();
-    var th=document.getElementById('fbThanks'), btn=fbForm.querySelector('button'); btn.disabled=true;
+    var th=document.getElementById('fbThanks'), btn=fbForm.querySelector('button'); btn.disabled=true; btn.textContent='Илгээж байна…'; th.hidden=true;
     fetch('https://formsubmit.co/ajax/info@badarhundaga.mn',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(fbForm)})
       .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-      .then(function(d){ if(d&&d.success==='false') throw 0; th.textContent='Сэтгэгдэл тань амжилттай илгээгдлээ. Танд баярлалаа!'; th.hidden=false; fbForm.reset(); })
-      .catch(function(){ th.textContent='Илгээж чадсангүй. Дахин оролдох эсвэл 7035-0888 дугаарт залгана уу.'; th.hidden=false; })
-      .then(function(){ btn.disabled=false; });
+      .then(function(d){ if(d&&d.success==='false') throw 0; th.textContent='Сэтгэгдэл тань амжилттай илгээгдлээ. Танд баярлалаа!'; th.classList.remove('err'); th.hidden=false; fbForm.reset(); })
+      .catch(function(){ th.textContent='Илгээж чадсангүй. Дахин оролдох эсвэл 7035-0888 дугаарт залгана уу.'; th.classList.add('err'); th.hidden=false; })
+      .then(function(){ btn.disabled=false; btn.textContent='Илгээх'; });
   }); }
+
+  document.getElementById('year').textContent=Math.max(2026,new Date().getFullYear());
 
   // thank-you note after the form service sends the visitor back
   try{ if(new URLSearchParams(location.search).get('sent')==='1'){ var th=document.getElementById('fbThanks'); if(th) th.hidden=false; } }catch(e){}
+
+  // keyboard focus landing in a covered panel: scroll back to that panel
+  document.addEventListener('focusin',function(e){
+    var p=e.target.closest&&e.target.closest('.panel'); if(!p||reduce) return;
+    var next=p.nextElementSibling; if(!next) return;
+    var r=e.target.getBoundingClientRect(); if(next.getBoundingClientRect().top>=r.bottom) return;
+    var prev=p.previousElementSibling, top=prev?prev.getBoundingClientRect().bottom+scrollY:0;
+    scrollTo(0,top+Math.min(Math.max(0,r.top-p.getBoundingClientRect().top-vh/2),Math.max(0,p.offsetHeight-vh)));
+  });
 
   // count up
   var counted=false;
