@@ -487,14 +487,25 @@ footer{margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid rgb
 
   // feedback form: send without leaving the page (shows a phone-number fallback message on failure)
   var fbForm=document.getElementById('fbForm');
+  // no confirmation from the form service: offer the visitor's own email (text already filled in) or Messenger
+  function fbFail(th){
+    var v=function(i){ return document.getElementById(i).value.trim(); };
+    var body=[v('fb-msg'),'',v('fb-name'),v('fb-phone'),v('fb-email')].join('\n').trim();
+    function link(text,href){ var a=document.createElement('a'); a.textContent=text; a.href=href; return a; }
+    var m=link('Messenger-ээр бичих','https://m.me/221185958767806'); m.target='_blank'; m.rel='noopener';
+    th.textContent='Илгээгдсэн эсэхийг баталгаажуулж чадсангүй. Бичсэн зүйл тань хэвээр байгаа. Өөр аргаар илгээх: ';
+    th.append(link('Имэйлээр илгээх','mailto:info@badarhundaga.mn?subject='+encodeURIComponent('Вэбсайтаас: сэтгэгдэл')+'&body='+encodeURIComponent(body)),' · ',m,' · ',link('7035-0888','tel:+97670350888'));
+    th.classList.add('err'); th.hidden=false;
+  }
   if(fbForm&&window.fetch){ fbForm.addEventListener('submit',function(e){
     e.preventDefault();
     var th=document.getElementById('fbThanks'), btn=fbForm.querySelector('button'); btn.disabled=true; btn.textContent='Илгээж байна…'; th.hidden=true;
-    var ac=window.AbortController?new AbortController():null, tm=setTimeout(function(){ if(ac) ac.abort(); },20000);
+    var ac=window.AbortController?new AbortController():null, tm=setTimeout(function(){ if(ac) ac.abort(); },60000),
+        slow=setTimeout(function(){ th.textContent='Илгээж байна. Удааширч байгаа тул түр хүлээнэ үү…'; th.classList.remove('err'); th.hidden=false; },8000);
     fetch('https://formsubmit.co/ajax/info@badarhundaga.mn',{method:'POST',signal:ac?ac.signal:undefined,headers:{'Accept':'application/json'},body:new FormData(fbForm)})
       .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-      .then(function(d){ if(d&&d.success==='false') throw 0; th.textContent='Сэтгэгдэл тань амжилттай илгээгдлээ. Танд баярлалаа!'; th.classList.remove('err'); th.hidden=false; fbForm.reset(); })
-      .catch(function(){ th.textContent='Илгээж чадсангүй. Дахин оролдох эсвэл 7035-0888 дугаарт залгана уу.'; th.classList.add('err'); th.hidden=false; })
+      .then(function(d){ if(d&&String(d.success)==='false') throw 0; clearTimeout(slow); th.textContent='Сэтгэгдэл тань амжилттай илгээгдлээ. Танд баярлалаа!'; th.classList.remove('err'); th.hidden=false; fbForm.reset(); })
+      .catch(function(){ clearTimeout(slow); fbFail(th); })
       .then(function(){ clearTimeout(tm); btn.disabled=false; btn.textContent='Илгээх'; });
   }); }
 
