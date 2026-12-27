@@ -490,11 +490,12 @@ footer{margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid rgb
   if(fbForm&&window.fetch){ fbForm.addEventListener('submit',function(e){
     e.preventDefault();
     var th=document.getElementById('fbThanks'), btn=fbForm.querySelector('button'); btn.disabled=true; btn.textContent='Илгээж байна…'; th.hidden=true;
-    fetch('https://formsubmit.co/ajax/info@badarhundaga.mn',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(fbForm)})
+    var ac=window.AbortController?new AbortController():null, tm=setTimeout(function(){ if(ac) ac.abort(); },20000);
+    fetch('https://formsubmit.co/ajax/info@badarhundaga.mn',{method:'POST',signal:ac?ac.signal:undefined,headers:{'Accept':'application/json'},body:new FormData(fbForm)})
       .then(function(r){ if(!r.ok) throw 0; return r.json(); })
       .then(function(d){ if(d&&d.success==='false') throw 0; th.textContent='Сэтгэгдэл тань амжилттай илгээгдлээ. Танд баярлалаа!'; th.classList.remove('err'); th.hidden=false; fbForm.reset(); })
       .catch(function(){ th.textContent='Илгээж чадсангүй. Дахин оролдох эсвэл 7035-0888 дугаарт залгана уу.'; th.classList.add('err'); th.hidden=false; })
-      .then(function(){ btn.disabled=false; btn.textContent='Илгээх'; });
+      .then(function(){ clearTimeout(tm); btn.disabled=false; btn.textContent='Илгээх'; });
   }); }
 
   document.getElementById('year').textContent=Math.max(2026,new Date().getFullYear());
