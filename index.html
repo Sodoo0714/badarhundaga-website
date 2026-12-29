@@ -195,6 +195,7 @@ p{margin:0}
 .doc span{font-size:14px;color:var(--muted);font-weight:600;line-height:1.4}
 @media(max-width:1000px){.docs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:374px){.doc div.t{padding-inline:12px}.doc b{font-size:16px}}
 
 /* gallery */
 .gal{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-auto-rows:minmax(160px,24vh);gap:14px}
@@ -326,7 +327,7 @@ footer{margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid rgb
         <div class="row"><span>4 ортой өрөө</span><b>100,000₮</b></div>
         <div class="row"><span>3 ортой өрөө</span><b>110,000₮</b></div>
         <div class="row"><span>2 ортой өрөө</span><b>120,000₮</b></div>
-        <div class="row"><span>1 ортой өрөө</span><b>140,000₮</b></div>
+        <div class="row"><span>1 ортой өрөө</span><b>150,000₮</b></div>
         <p style="padding-top:14px;font-size:14px;color:var(--on-dark-muted)">1 хоногийн төлбөр</p>
       </div>
       <div class="incl">
@@ -391,7 +392,7 @@ footer{margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid rgb
       <figure class="rv"><img src="assets/photo09.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Эмнэлгийн барилга" onerror="this.parentNode.classList.add('noimg')"><figcaption>Эмнэлгийн барилга</figcaption></figure>
       <figure class="rv" style="--d:.08s"><img src="assets/photo10.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Өдрийн эмчилгээний хүлээлгийн хэсэг" onerror="this.parentNode.classList.add('noimg')"><figcaption>Өдрийн эмчилгээний хүлээлгийн хэсэг</figcaption></figure>
       <figure class="rv" style="--d:.16s"><img src="assets/photo11.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Дуслын эмчилгээний өрөө" onerror="this.parentNode.classList.add('noimg')"><figcaption>Дуслын эмчилгээний өрөө</figcaption></figure>
-      <figure class="rv" style="--d:.24s"><img src="assets/photo12.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Хэвтүүлэн эмчлэх тасгийн өрөө" onerror="this.parentNode.classList.add('noimg')"><figcaption>Хэвтүүлэн эмчлэх тасгийн өрөө</figcaption></figure>
+      <figure class="rv" style="--d:.24s"><img src="assets/photo12.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Хэт авиан оношилгоо" onerror="this.parentNode.classList.add('noimg')"><figcaption>Хэт авиан оношилгоо</figcaption></figure>
       <figure class="rv" style="--d:.32s"><img src="assets/photo13.jpg" width="600" height="800" loading="lazy" decoding="async" alt="Хэт авиан оношилгооны кабинет" onerror="this.parentNode.classList.add('noimg')"><figcaption>Хэт авиан оношилгооны кабинет</figcaption></figure>
     </div>
   </div>
@@ -499,6 +500,8 @@ footer{margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid rgb
   }
   if(fbForm&&window.fetch){ fbForm.addEventListener('submit',function(e){
     e.preventDefault();
+    // spaces only counts as empty: clear it and let the browser show its "required" message
+    var msg=document.getElementById('fb-msg'); if(!msg.value.trim()){ msg.value=''; msg.reportValidity(); return; }
     var th=document.getElementById('fbThanks'), btn=fbForm.querySelector('button'); btn.disabled=true; btn.textContent='Илгээж байна…'; th.hidden=true;
     var ac=window.AbortController?new AbortController():null, tm=setTimeout(function(){ if(ac) ac.abort(); },60000),
         slow=setTimeout(function(){ th.textContent='Илгээж байна. Удааширч байгаа тул түр хүлээнэ үү…'; th.classList.remove('err'); th.hidden=false; },8000);
